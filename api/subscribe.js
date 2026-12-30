@@ -29,7 +29,8 @@ module.exports = async function handler(req, res) {
   if (email.length > 254 || !EMAIL_RE.test(email)) return reply(400, 'invalid', 'That email doesn&rsquo;t look right. Please go back and check it.');
 
   const key = process.env.RESEND_API_KEY;
-  const segment = process.env.RESEND_SEGMENT_ID;
+  // Defaults to the "General" segment, which is who the Sunday newsletter is sent to.
+  const segment = process.env.RESEND_SEGMENT_ID || '934cec7a-8c7e-4c69-a29a-9066709070b8';
   const down = 'Signups aren&rsquo;t working right now. Email alise@studiojamcreatives.com and I&rsquo;ll add you myself.';
   if (!key) { console.error('subscribe: RESEND_API_KEY is not set'); return reply(503, 'unavailable', down); }
 
