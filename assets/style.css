@@ -31,7 +31,7 @@
   src: url(/assets/fonts/inclusive-sans.woff2) format("woff2");
 }
 * { margin: 0; padding: 0; box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 body { font-family: var(--sans); background: var(--blush); color: var(--teal); overflow-x: hidden; }
 
 h2 {
@@ -1042,3 +1042,18 @@ h2 { max-width: 18em; margin-left: auto; margin-right: auto; }
 .apply-notice { border-left: 4px solid var(--teal); padding: 0.2rem 0 0.2rem 0.9rem; }
 .apply-notice p { margin: 0; font-size: 0.92rem; line-height: 1.55; }
 @media (max-width: 640px) { .apply-role .btn { width: 100%; text-align: center; } }
+
+/* -- A11y: reduced motion catch-all (WCAG 2.3.3 / 2.2.2) -- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  .pillars li:hover { transform: none; }
+}
+
+/* -- A11y: pause control stops every moving thing; 404 star rests -- */
+.motion-paused .ticker-track, .motion-paused .hero-star, .motion-paused .contact-star { animation-play-state: paused; }
+.notfound .hero-star { animation: none; }
+.sj-noscript { padding: 1rem 0; }
+.sj-noscript h3 { margin: 1rem 0 0.3rem; }
+.sj-noscript ul { padding-left: 1.2rem; }
+.sj-noscript li { margin: 0.3rem 0; line-height: 1.5; }
+.sj-noscript a { color: inherit; font-weight: 700; }

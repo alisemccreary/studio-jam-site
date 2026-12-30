@@ -21,7 +21,7 @@
 <link rel="apple-touch-icon" href="/assets/img/icon-180.png">
 <link rel="preload" href="/assets/fonts/closeout.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/inclusive-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/style.css?v=60">
+<link rel="stylesheet" href="/assets/style.css?v=61">
 
 </head>
 <body>
@@ -46,7 +46,7 @@
     <span>Now Touring &#10039; Fayetteville, AR &#10039; North Mississippi &#10039; Charlotte, NC &#10039; Home Base: Colorado &#10039; Now Touring &#10039; Fayetteville, AR &#10039; North Mississippi &#10039; Charlotte, NC &#10039; Home Base: Colorado &#10039;&nbsp;</span>
     <span>Now Touring &#10039; Fayetteville, AR &#10039; North Mississippi &#10039; Charlotte, NC &#10039; Home Base: Colorado &#10039; Now Touring &#10039; Fayetteville, AR &#10039; North Mississippi &#10039; Charlotte, NC &#10039; Home Base: Colorado &#10039;&nbsp;</span>
   </div>
-  <button class="ticker-toggle" type="button" aria-pressed="false" aria-label="Pause the scrolling banner"><span aria-hidden="true">&#10074;&#10074;</span></button>
+  <button class="ticker-toggle" type="button" aria-pressed="false" aria-label="Pause animation"><span aria-hidden="true">&#10074;&#10074;</span></button>
 </div>
 <main id="main">
 <section class="page-hero " id="top">
@@ -199,7 +199,28 @@
     </div>
     <div class="sj-cards"></div>
     <p class="sj-sr sj-status" role="status" aria-live="polite"></p>
-    <noscript><p>Turn on JavaScript to see the venue bill and explore the tour map.</p></noscript>
+    <noscript>
+  <div class="sj-noscript">
+    <p>The full bill, stop by stop:</p>
+    <h3>Home base · Colorado</h3>
+    <p>Where the tour begins.</p>
+    <h3>Fayetteville, AR</h3>
+    <ul>
+      <li><a href="https://www.innatcarnallhall.com/restaurants-fayetteville-ar" target="_blank" rel="noopener noreferrer">Ella's Table at the Inn at Carnall Hall<span class="sr-only"> (opens in a new tab)</span></a>: Social media management</li>
+      <li><a href="https://www.innatcarnallhall.com/restaurants-fayetteville-ar/lambeth-lounge-coffee-bar" target="_blank" rel="noopener noreferrer">Lambeth Lounge at the Inn at Carnall Hall<span class="sr-only"> (opens in a new tab)</span></a>: Social media management</li>
+    </ul>
+    <h3>North Mississippi</h3>
+    <ul>
+      <li><a href="https://instagram.com/kbridgers1" target="_blank" rel="noopener noreferrer">Kristy Bridgers, Sober and Social<span class="sr-only"> (opens in a new tab)</span></a> (Oxford, MS): Social media management and on-site shooting</li>
+      <li><a href="https://www.windowjoeoxford.com/" target="_blank" rel="noopener noreferrer">Window Joe<span class="sr-only"> (opens in a new tab)</span></a> (Oxford, MS): Social media management</li>
+      <li><a href="https://jmservices.biz/" target="_blank" rel="noopener noreferrer">JM Services<span class="sr-only"> (opens in a new tab)</span></a> (Baldwyn, MS): Marketing management and print collateral</li>
+    </ul>
+    <h3>Charlotte, NC</h3>
+    <ul>
+      <li><a href="https://www.marellemahjong.com/" target="_blank" rel="noopener noreferrer">Marelle Mahjong<span class="sr-only"> (opens in a new tab)</span></a>: Instagram, content strategy, email marketing</li>
+    </ul>
+  </div>
+</noscript>
   </div>
   <script>
   (() => {
@@ -337,8 +358,9 @@
           const star = node('img'); star.src='/assets/img/star-teal.png'; star.alt=''; star.width=602; star.height=667;
           el.append(star);
           if (!group.home) { const badge=node('span','sj-count',String(place.count)); badge.setAttribute('aria-hidden','true'); el.append(badge); }
-          el.append(node('span','sj-pin-label',place.name));
-          el.append(node('span','sj-sr',`${group.home ? '' : `, ${place.count} venue${place.count === 1 ? '' : 's'}`}. Show the bill.`));
+          // The visible label hides on phones, so the spoken name lives in a hidden span that always stays.
+          const label = node('span','sj-pin-label',place.name); label.setAttribute('aria-hidden','true'); el.append(label);
+          el.append(node('span','sj-sr',`${place.name}${group.home ? '' : `, ${place.count} venue${place.count === 1 ? '' : 's'}`}. Show the bill.`));
           // Native buttons provide Enter and Space activation without duplicate key handlers.
           el.addEventListener('click', e => { e.stopPropagation(); select(group,false,true); });
           const marker = new maplibregl.Marker({element:el,anchor:'center'}).setLngLat(place.at).addTo(map);
@@ -441,12 +463,19 @@
 </div>
 <script>
 (function () {
-  var tk = document.querySelector('.ticker'), tb = document.querySelector('.ticker-toggle');
-  if (tk && tb) tb.addEventListener('click', function () {
-    var paused = tk.classList.toggle('paused');
+  // One button pauses all page motion (ticker + spinning stars), and the choice is remembered (WCAG 2.2.2).
+  var root = document.documentElement, tb = document.querySelector('.ticker-toggle'), KEY = 'sj-motion-paused';
+  function set(paused) {
+    root.classList.toggle('motion-paused', paused);
+    if (!tb) return;
     tb.setAttribute('aria-pressed', String(paused));
-    tb.setAttribute('aria-label', paused ? 'Resume the scrolling banner' : 'Pause the scrolling banner');
+    tb.setAttribute('aria-label', paused ? 'Play animation' : 'Pause animation');
     tb.firstElementChild.innerHTML = paused ? '&#9654;' : '&#10074;&#10074;';
+  }
+  try { set(localStorage.getItem(KEY) === '1'); } catch (e) {}
+  if (tb) tb.addEventListener('click', function () {
+    var paused = !root.classList.contains('motion-paused'); set(paused);
+    try { localStorage.setItem(KEY, paused ? '1' : '0'); } catch (e) {}
   });
 })();
 /* scroll-reveal removed: content is visible at rest, no motion on scroll */

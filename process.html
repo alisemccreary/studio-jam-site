@@ -21,7 +21,7 @@
 <link rel="apple-touch-icon" href="/assets/img/icon-180.png">
 <link rel="preload" href="/assets/fonts/closeout.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/inclusive-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/style.css?v=60">
+<link rel="stylesheet" href="/assets/style.css?v=61">
 
 </head>
 <body>
@@ -46,7 +46,7 @@
     <span>Discovery &#10039; Strategy &#10039; Build &#10039; Launch + Beyond &#10039; Discovery &#10039; Strategy &#10039; Build &#10039; Launch + Beyond &#10039;&nbsp;</span>
     <span>Discovery &#10039; Strategy &#10039; Build &#10039; Launch + Beyond &#10039; Discovery &#10039; Strategy &#10039; Build &#10039; Launch + Beyond &#10039;&nbsp;</span>
   </div>
-  <button class="ticker-toggle" type="button" aria-pressed="false" aria-label="Pause the scrolling banner"><span aria-hidden="true">&#10074;&#10074;</span></button>
+  <button class="ticker-toggle" type="button" aria-pressed="false" aria-label="Pause animation"><span aria-hidden="true">&#10074;&#10074;</span></button>
 </div>
 <main id="main">
 <section class="page-hero with-photo " id="top">
@@ -142,12 +142,19 @@
 </div>
 <script>
 (function () {
-  var tk = document.querySelector('.ticker'), tb = document.querySelector('.ticker-toggle');
-  if (tk && tb) tb.addEventListener('click', function () {
-    var paused = tk.classList.toggle('paused');
+  // One button pauses all page motion (ticker + spinning stars), and the choice is remembered (WCAG 2.2.2).
+  var root = document.documentElement, tb = document.querySelector('.ticker-toggle'), KEY = 'sj-motion-paused';
+  function set(paused) {
+    root.classList.toggle('motion-paused', paused);
+    if (!tb) return;
     tb.setAttribute('aria-pressed', String(paused));
-    tb.setAttribute('aria-label', paused ? 'Resume the scrolling banner' : 'Pause the scrolling banner');
+    tb.setAttribute('aria-label', paused ? 'Play animation' : 'Pause animation');
     tb.firstElementChild.innerHTML = paused ? '&#9654;' : '&#10074;&#10074;';
+  }
+  try { set(localStorage.getItem(KEY) === '1'); } catch (e) {}
+  if (tb) tb.addEventListener('click', function () {
+    var paused = !root.classList.contains('motion-paused'); set(paused);
+    try { localStorage.setItem(KEY, paused ? '1' : '0'); } catch (e) {}
   });
 })();
 /* scroll-reveal removed: content is visible at rest, no motion on scroll */

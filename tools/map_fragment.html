@@ -275,8 +275,9 @@
           const star = node('img'); star.src='/assets/img/star-teal.png'; star.alt=''; star.width=602; star.height=667;
           el.append(star);
           if (!group.home) { const badge=node('span','sj-count',String(place.count)); badge.setAttribute('aria-hidden','true'); el.append(badge); }
-          el.append(node('span','sj-pin-label',place.name));
-          el.append(node('span','sj-sr',`${group.home ? '' : `, ${place.count} venue${place.count === 1 ? '' : 's'}`}. Show the bill.`));
+          // The visible label hides on phones, so the spoken name lives in a hidden span that always stays.
+          const label = node('span','sj-pin-label',place.name); label.setAttribute('aria-hidden','true'); el.append(label);
+          el.append(node('span','sj-sr',`${place.name}${group.home ? '' : `, ${place.count} venue${place.count === 1 ? '' : 's'}`}. Show the bill.`));
           // Native buttons provide Enter and Space activation without duplicate key handlers.
           el.addEventListener('click', e => { e.stopPropagation(); select(group,false,true); });
           const marker = new maplibregl.Marker({element:el,anchor:'center'}).setLngLat(place.at).addTo(map);
