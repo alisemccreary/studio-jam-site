@@ -21,10 +21,11 @@
 <link rel="apple-touch-icon" href="/assets/img/icon-180.png">
 <link rel="preload" href="/assets/fonts/closeout.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/inclusive-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/style.css?v=62">
+<link rel="stylesheet" href="/assets/style.css?v=63">
+<link rel="stylesheet" href="/assets/home.css?v=63">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Studio Jam","alternateName":"Studio Jam Creatives","url":"https://studiojamcreatives.com/","email":"alise@studiojamcreatives.com","founder":{"@type":"Person","name":"Alise McCreary"},"description":"A creative marketing studio offering brand identity, website and Shopify design, social media management, and marketing and ads.","sameAs":["https://instagram.com/studiojamcreatives"],"knowsAbout":["Brand identity","Website design","Shopify","Social media management","Paid advertising","Email marketing"]}</script>
 </head>
-<body>
+<body class="home">
 <div id="sj-root">
 <a class="skip" href="#main">Skip to content</a>
 <!-- NAV -->
@@ -40,8 +41,482 @@
     <a class="nav-cta" href="/contact">Let&rsquo;s jam</a>
   </nav>
 </header>
+
+<!-- HERO -->
+<main id="main">
+<section class="hf-hero" id="top">
+  <div class="hf-hero-brand">
+    <h1><img src="/assets/img/wordmark-stack.png" alt="Studio Jam" width="900" height="638"><span class="sr-only">, a creative marketing studio</span></h1>
+    <img class="hf-hero-star" src="/assets/img/star-pink.png" alt="" width="602" height="667">
+    <p class="hf-hero-tag">A creative marketing studio with the full range of an in-house team, and the warmth of one person who actually picks up.</p>
+    <div class="hf-hero-ctas">
+      <a class="hf-pill" href="/contact">Start a project</a>
+      <a class="hf-pill line" href="/services">See what we do</a>
+    </div>
+  </div>
+  <figure class="hf-hero-photo hf-duo"><img src="/assets/img/alise-stand.jpg" srcset="/assets/img/alise-stand-600.jpg 600w, /assets/img/alise-stand.jpg 1100w" sizes="(max-width: 760px) 100vw, 50vw" alt="Alise McCreary, founder of Studio Jam, in a denim jacket" width="1100" height="1375"></figure>
+</section>
+
+<!-- ABOUT TEASER -->
+<section class="hf-intro" id="about">
+  <div>
+    <h2>One studio. One point of contact. <span>Full creative range.</span></h2>
+    <p>Hi, I&rsquo;m Alise. Studio Jam exists for the business that needs an entire marketing department and can realistically afford one person.</p>
+    <p>Brand, web, social, and ads, run by a founder who is actually in the room rather than a name on a proposal.</p>
+    <a class="hf-pill" href="/about">Meet the studio</a>
+  </div>
+  <figure class="hf-arch"><img loading="lazy" decoding="async" src="/assets/img/alise-cream.jpg" srcset="/assets/img/alise-cream-600.jpg 600w, /assets/img/alise-cream.jpg 1100w" sizes="(max-width: 760px) 92vw, 40vw" alt="Alise sitting on a white box in a cream jumpsuit, smiling" width="1100" height="1375"></figure>
+</section>
+
+<!-- Paste this entire block into the existing page. Fonts are inherited from the site. -->
+<section id="sj-tour" aria-labelledby="sj-tour-heading">
+  <style>
+    #sj-tour { --pink:#F8CBCC; --teal:#0B4F61; --berry:#753F4B; --red:#B93D46; --sage:#3E6C7A; --paper:#ECEEEF; background:var(--pink); color:var(--teal); padding:clamp(24px,5vw,72px); font:16px/1.5 "Inclusive Sans",sans-serif; }
+    #sj-tour *, #sj-tour *::before, #sj-tour *::after { box-sizing:border-box; }
+    #sj-tour [hidden] { display:none !important; }
+    #sj-tour .sj-inner { max-width:1200px; margin:auto; }
+    #sj-tour h2, #sj-tour h3 { font-family:"Studio Jam Display",sans-serif; font-weight:400; text-transform:uppercase; }
+    #sj-tour h2 { font-size:clamp(1.8rem,5.4vw,3.2rem); line-height:1.12; margin:0 auto 1rem; max-width:18em; text-align:center; text-wrap:balance; }
+    #sj-tour h3 { font-size:28px; line-height:1.15; margin:0; }
+    #sj-tour p { margin:0; }
+    #sj-tour .sj-intro { margin:0 auto 2rem; max-width:36rem; text-align:center; line-height:1.7; }
+    #sj-tour .sj-kicker { display:block; text-align:center; margin-bottom:0.9rem; }
+    #sj-tour .sj-label { font:12px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace; text-transform:uppercase; letter-spacing:.1em; }
+    #sj-tour button, #sj-tour a { -webkit-tap-highlight-color:transparent; }
+    #sj-tour button { font:inherit; color:var(--teal); cursor:pointer; }
+    #sj-tour :is(button,a):focus-visible, #sj-tour .sj-card:focus-visible { outline:3px solid var(--berry); outline-offset:3px; box-shadow:0 0 0 3px var(--paper); }
+    #sj-tour .sj-stage { position:relative; isolation:isolate; border:2px solid var(--teal); border-radius:16px; overflow:hidden; background:var(--paper); max-width:1200px; margin:0 auto; }
+    #sj-tour .sj-viewport { position:relative; }
+    #sj-tour .sj-map { width:100%; height:520px; }
+    #sj-tour .sj-fallback { position:absolute; inset:0; z-index:3; background:var(--paper); padding:clamp(16px,4vw,40px); display:flex; flex-direction:column; justify-content:center; gap:16px; overflow:auto; }
+    #sj-tour .sj-fallback nav { display:flex; flex-wrap:wrap; gap:10px; }
+    #sj-tour .sj-stage.is-failed .sj-map, #sj-tour .sj-stage.is-failed .sj-mascot, #sj-tour .sj-stage.is-failed .sj-note { display:none; }
+    #sj-tour .sj-stage.is-failed .sj-fallback { position:static; padding:1.4rem 1.5rem; }
+    #sj-tour .sj-fallback a { border:2px solid var(--teal); border-radius:14px; padding:8px 12px; color:var(--teal); text-decoration:none; }
+    #sj-tour .sj-map-footer { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; padding:12px 16px; border-top:2px solid var(--teal); }
+    #sj-tour .sj-credit { font-size:12px; }
+    #sj-tour a { color:var(--teal); text-underline-offset:3px; }
+    #sj-tour .sj-tools { display:flex; align-items:center; justify-content:center; gap:1rem; margin:1rem auto 1.5rem; max-width:1200px; text-align:center; flex-wrap:wrap; }
+    #sj-tour .sj-reset { border:2px solid var(--teal); background:var(--paper); border-radius:14px; padding:9px 14px; flex-shrink:0; }
+    #sj-tour .sj-cards { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.25rem; align-items:stretch; }
+    #sj-tour .sj-home-card { grid-column:1 / -1; display:flex; align-items:center; gap:1.5rem; flex-wrap:wrap; }
+    #sj-tour .sj-home-card .sj-card-top { border-bottom:0; padding-bottom:0; }
+    #sj-tour .industries { justify-content:center; margin:0 auto 2rem; }
+    #sj-tour .sj-note { position:absolute; right:1rem; top:0.9rem; z-index:4; font:12px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace; letter-spacing:.12em; text-transform:uppercase; color:var(--teal); pointer-events:none; }
+    #sj-tour .sj-mascot { position:absolute; left:1.2rem; bottom:0; z-index:4; width:86px; height:auto; pointer-events:none; }
+    #sj-tour .sj-home-card .sj-card-top { margin:0; }
+    #sj-tour .sj-home-card p { margin:0; }
+    #sj-tour .sj-card { min-width:0; border:2px solid var(--teal); border-radius:16px; padding:1.5rem 1.5rem 0.5rem; background:var(--paper); scroll-margin-block:24px; }
+    #sj-tour .sj-card.is-active { background:var(--pink); border-color:var(--berry); }
+    #sj-tour .sj-card.is-active .sj-card-top { border-bottom-color:var(--berry); }
+    #sj-tour .sj-card.is-active .sj-card-button { color:var(--berry); }
+    #sj-tour .sj-card.sj-home-card { border-style:dashed; padding:1.1rem 1.5rem; }
+    #sj-tour .sj-card-top { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:0; padding-bottom:0.8rem; border-bottom:2px solid var(--teal); }
+    #sj-tour .sj-card-button { background:none; border:0; padding:0; text-align:left; font:inherit; text-transform:inherit; }
+    #sj-tour .sj-count { flex-shrink:0; display:grid; place-items:center; border-radius:50%; background:var(--red); color:var(--paper); width:28px; height:28px; font:700 14px/1 "Inclusive Sans",sans-serif; }
+    #sj-tour .sj-venues { list-style:none; padding:0; margin:0; }
+    #sj-tour .sj-venues li { padding:1rem 0; border-bottom:1px solid var(--teal); }
+    #sj-tour .sj-venues li:last-child { border-bottom:0; }
+    #sj-tour .sj-town { color:var(--berry); margin-bottom:6px; }
+    #sj-tour .sj-venue { display:block; font-size:18px; font-weight:600; line-height:1.3; margin-bottom:6px; }
+    #sj-tour .sj-service { margin-bottom:8px; }
+    #sj-tour .sj-visit { display:inline-block; padding:4px 0; }
+    #sj-tour .sj-pin { width:48px; height:54px; border:0; padding:0; background:none; border-radius:14px; overflow:visible; }
+    #sj-tour .sj-pin img { display:block; width:48px; height:54px; object-fit:contain; }
+    #sj-tour .sj-pin .sj-count { position:absolute; top:-7px; right:-7px; width:25px; height:25px; }
+    #sj-tour .sj-pin-label { position:absolute; top:60px; left:50%; transform:translateX(-50%); width:max-content; max-width:180px; border:2px solid var(--teal); border-radius:14px; background:var(--paper); color:var(--teal); padding:3px 7px; font:13px/1.3 "Inclusive Sans",sans-serif; text-align:center; }
+    #sj-tour .sj-pin-label-above .sj-pin-label { top:auto; bottom:60px; }
+    #sj-tour .sj-pin-home { border:2px dashed var(--teal); background:var(--paper); }
+    #sj-tour .sj-pin-home img { width:32px; height:36px; margin:auto; }
+    #sj-tour .sj-pin[aria-pressed="true"] .sj-pin-label { background:var(--pink); }
+    #sj-tour .maplibregl-control-container .maplibregl-ctrl-group { border:2px solid var(--teal); border-radius:14px; background:var(--paper); box-shadow:none; overflow:hidden; width:auto !important; height:auto !important; border-radius:14px !important; }
+    #sj-tour .maplibregl-ctrl-group button { width:42px; height:42px; background:var(--paper); }
+    #sj-tour .maplibregl-ctrl-group button + button { border-top:2px solid var(--teal); }
+    #sj-tour .maplibregl-ctrl-icon { display:none; }
+    #sj-tour .maplibregl-ctrl-zoom-in::before { content:"+"; font-size:28px; }
+    #sj-tour .maplibregl-ctrl-zoom-out::before { content:"−"; font-size:28px; }
+    #sj-tour .maplibregl-cooperative-gesture-screen { background:var(--teal); color:var(--paper); font-family:"Inclusive Sans",sans-serif; }
+    #sj-tour .sj-sr { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; border:0; }
+    @media (max-width:900px) { #sj-tour .sj-cards { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+    @media (max-width:600px) {
+      #sj-tour { padding:32px 16px; }
+      #sj-tour .sj-map { height:auto; aspect-ratio:1/1; }
+      #sj-tour .sj-pin:not([aria-pressed="true"]) .sj-pin-label { display:none; }
+      #sj-tour .sj-pin-region::after { display:none; }
+      #sj-tour .sj-cards { grid-template-columns:1fr; }
+      #sj-tour .sj-home-card { display:block; }
+      #sj-tour .sj-card { padding:1.2rem 1.2rem 0.4rem; }
+      #sj-tour .sj-mascot { display:none; }
+      #sj-tour .sj-map-footer { padding:8px 12px; gap:6px; }
+      #sj-tour .sj-map-footer .sj-label { font-size:11px; }
+      #sj-tour .sj-credit { font-size:11px; }
+      #sj-tour .sj-help-long { display:none; }
+      #sj-tour .sj-tools { gap:0.8rem; margin:0.9rem auto 1.2rem; }
+      #sj-tour .sj-note { display:none; }
+      #sj-tour .sj-tools { align-items:flex-start; flex-direction:column; }
+      #sj-tour .sj-fallback { justify-content:flex-start; gap:10px; }
+      #sj-tour .sj-fallback nav { gap:6px; }
+      #sj-tour .sj-fallback a { padding:5px 8px; font-size:14px; }
+      #sj-tour .sj-pin { width:38px; height:43px; }
+      #sj-tour .sj-pin img { width:38px; height:43px; }
+      #sj-tour .sj-pin-home img { width:26px; height:30px; }
+      #sj-tour .sj-pin-label { top:49px; max-width:112px; }
+      #sj-tour .sj-pin-label-above .sj-pin-label { top:auto; bottom:49px; }
+      #sj-tour .sj-pin-region .sj-pin-label { top:85px; }
+      #sj-tour .sj-pin-region::after { content:""; position:absolute; top:43px; left:50%; height:42px; border-left:2px solid var(--teal); z-index:-1; }
+    }
+  </style>
+  <div class="sj-inner">
+    <span class="sj-label sj-kicker">Tour stops</span>
+    <h2 id="sj-tour-heading">Where the tour has played</h2>
+    <p class="sj-intro">Meet the stops and the venues on the bill.</p>
+    <ul class="pillars industries" aria-label="Industries on the tour">
+      <li>Salons &amp; spas</li>
+      <li>Restaurants &amp; bars</li>
+      <li>Home services</li>
+      <li>Retail &amp; e-commerce</li>
+      <li>B2B distribution</li>
+      <li>Personal brands</li>
+    </ul>
+    <div class="sj-stage">
+      <div class="sj-viewport">
+      <div class="sj-map" role="region" aria-label="Studio Jam tour map" aria-describedby="sj-tour-help"></div>
+      <span class="sj-note" aria-hidden="true">3 stops &middot; 6 venues &middot; 1 home base</span>
+      <img class="sj-mascot" src="/assets/img/mascot-chat.png" alt="" width="466" height="891" loading="lazy" decoding="async">
+      <!-- Remains visible until real vector tiles have rendered. -->
+      <div class="sj-fallback">
+        <p class="sj-label">The tour, stop by stop</p>
+        <p class="sj-fallback-message" role="status">The bill is below. The map is tuning up.</p>
+        <nav aria-label="Tour stop list">
+          <a href="#sj-stop-home">Home base&nbsp;&middot;&nbsp;Colorado</a>
+          <a href="#sj-stop-fayetteville">Fayetteville, AR</a>
+          <a href="#sj-stop-north-ms">North Mississippi</a>
+          <a href="#sj-stop-charlotte">Charlotte, NC</a>
+        </nav>
+      </div>
+      </div>
+      <div class="sj-map-footer">
+        <span class="sj-label">The tour map</span>
+        <!-- Always visible, including when the map cannot load. -->
+        <span class="sj-credit"><a href="https://openfreemap.org/" target="_blank" rel="noopener noreferrer">OpenFreeMap<span class="sr-only"> (opens in a new tab)</span></a> · © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap<span class="sr-only"> (opens in a new tab)</span></a></span>
+      </div>
+    </div>
+    <div class="sj-tools">
+      <p id="sj-tour-help">Pick a stop to see the bill.<span class="sj-help-long"> Use two fingers to move the map, or Ctrl / ⌘ + scroll to zoom.</span></p>
+      <button class="sj-reset" type="button" hidden>See the whole tour</button>
+    </div>
+    <div class="sj-cards"></div>
+    <p class="sj-sr sj-status" role="status" aria-live="polite"></p>
+    <noscript>
+  <div class="sj-noscript">
+    <p>The full bill, stop by stop:</p>
+    <h3>Home base · Colorado</h3>
+    <p>Where the tour begins.</p>
+    <h3>Fayetteville, AR</h3>
+    <ul>
+      <li><a href="https://www.innatcarnallhall.com/restaurants-fayetteville-ar" target="_blank" rel="noopener noreferrer">Ella's Table at the Inn at Carnall Hall<span class="sr-only"> (opens in a new tab)</span></a>: Social media management</li>
+      <li><a href="https://www.innatcarnallhall.com/restaurants-fayetteville-ar/lambeth-lounge-coffee-bar" target="_blank" rel="noopener noreferrer">Lambeth Lounge at the Inn at Carnall Hall<span class="sr-only"> (opens in a new tab)</span></a>: Social media management</li>
+    </ul>
+    <h3>North Mississippi</h3>
+    <ul>
+      <li><a href="https://instagram.com/kbridgers1" target="_blank" rel="noopener noreferrer">Kristy Bridgers, Sober and Social<span class="sr-only"> (opens in a new tab)</span></a> (Oxford, MS): Social media management and on-site shooting</li>
+      <li><a href="https://www.windowjoeoxford.com/" target="_blank" rel="noopener noreferrer">Window Joe<span class="sr-only"> (opens in a new tab)</span></a> (Oxford, MS): Social media management</li>
+      <li><a href="https://jmservices.biz/" target="_blank" rel="noopener noreferrer">JM Services<span class="sr-only"> (opens in a new tab)</span></a> (Baldwyn, MS): Marketing management and print collateral</li>
+    </ul>
+    <h3>Charlotte, NC</h3>
+    <ul>
+      <li><a href="https://www.marellemahjong.com/" target="_blank" rel="noopener noreferrer">Marelle Mahjong<span class="sr-only"> (opens in a new tab)</span></a>: Instagram, content strategy, email marketing</li>
+    </ul>
+  </div>
+</noscript>
+  </div>
+  <script>
+  (() => {
+    // One row per venue. Add a client with one new row; matching stop/town names group automatically.
+    // A home row has no venue. Coordinates always use [longitude, latitude].
+    const stops = [
+      { stop:'Home base\u00a0·\u00a0Colorado', id:'home', at:[-104.99,39.739], home:true },
+      { stop:'Fayetteville, AR', id:'fayetteville', at:[-94.171,36.082], venue:"Ella's Table at the Inn at Carnall Hall", service:'Social media management', url:'https://www.innatcarnallhall.com/restaurants-fayetteville-ar' },
+      { stop:'Fayetteville, AR', id:'fayetteville', at:[-94.171,36.082], venue:'Lambeth Lounge at the Inn at Carnall Hall', service:'Social media management', url:'https://www.innatcarnallhall.com/restaurants-fayetteville-ar/lambeth-lounge-coffee-bar' },
+      { stop:'North Mississippi', id:'north-ms', town:'Oxford, MS', at:[-89.519,34.366], venue:'Kristy Bridgers, Sober and Social', service:'Social media management and on-site shooting', url:'https://instagram.com/kbridgers1' },
+      { stop:'North Mississippi', id:'north-ms', town:'Oxford, MS', at:[-89.519,34.366], venue:'Window Joe', service:'Social media management', url:'https://www.windowjoeoxford.com/' },
+      { stop:'North Mississippi', id:'north-ms', town:'Baldwyn, MS', at:[-88.635,34.509], venue:'JM Services', service:'Marketing management and print collateral', url:'https://jmservices.biz/' },
+      { stop:'Charlotte, NC', id:'charlotte', at:[-80.843,35.227], venue:'Marelle Mahjong', service:'Instagram, content strategy, email marketing', url:'https://www.marellemahjong.com/' }
+    ];
+    const root = document.getElementById('sj-tour');
+    if (root.dataset.ready) return;
+    root.dataset.ready = 'true';
+    const $ = s => root.querySelector(s);
+    const groups = [...new Set(stops.map(s => s.id))].map(id => {
+      const rows = stops.filter(s => s.id === id);
+      const towns = [...new Set(rows.map(r => r.town || r.stop))].map(name => {
+        const venues = rows.filter(r => (r.town || r.stop) === name);
+        return { name, at:venues[0].at, count:venues.filter(r => r.venue).length };
+      });
+      return { id, name:rows[0].stop, home:!!rows[0].home, rows, towns,
+        count:rows.filter(r => r.venue).length,
+        at:[0,1].map(i => towns.reduce((sum,t) => sum+t.at[i],0)/towns.length) };
+    });
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const hover = window.matchMedia('(hover: hover) and (pointer: fine)');
+    let map, failed = false, loaded = false, active = '', pins = [], split = null, timer;
+    const node = (tag, cls, text) => {
+      const el = document.createElement(tag);
+      if (cls) el.className = cls;
+      if (text) el.textContent = text;
+      return el;
+    };
+    function select(group, fly = false, announce = false) {
+      active = group.id;
+      groups.forEach(g => {
+        g.card.classList.toggle('is-active', g.id === active);
+        g.button.setAttribute('aria-pressed', String(g.id === active));
+      });
+      pins.forEach(p => p.el.setAttribute('aria-pressed', String(p.id === active)));
+      if (announce) $('.sj-status').textContent = `${group.name}. ${group.home ? 'Home base.' : group.count + ' venues on the bill below.'}`;
+      if (fly && map && loaded && !failed) {
+        map.setPadding({top:0,bottom:0,left:0,right:0});
+        map.flyTo({ retainPadding:false, center:group.at, zoom:group.home ? 5 : group.towns.length > 1 ? 7.4 : 6.4,
+          duration:reduced.matches ? 0 : 1100, padding:{top:60,bottom:70,left:60,right:60} });
+      }
+    }
+    // Semantic headings and separate site links avoid nested interactive elements.
+    groups.forEach(group => {
+      const card = node('article', 'sj-card' + (group.home ? ' sj-home-card' : ''));
+      card.id = 'sj-stop-' + group.id;
+      const top = node('div','sj-card-top');
+      const title = node('h3');
+      const button = node('button','sj-card-button',group.name);
+      button.type = 'button'; button.setAttribute('aria-pressed','false');
+      title.append(button); top.append(title);
+      if (!group.home) {
+        const count = node('span','sj-count',String(group.count));
+        count.append(node('span','sj-sr',group.count === 1 ? ' venue' : ' venues')); top.append(count);
+      }
+      card.append(top);
+      if (group.home) card.append(node('p','','Where the tour begins.'));
+      else {
+        const list = node('ul','sj-venues');
+        group.rows.forEach(row => {
+          const item = node('li');
+          if (row.town) item.append(node('div','sj-label sj-town',row.town));
+          item.append(node('span','sj-venue',row.venue), node('p','sj-service',row.service));
+          // Name comes from the visible words plus hidden context (WCAG 2.5.3: visible label stays in the name).
+          const link = node('a','sj-visit',row.url.includes('instagram.com') ? 'Visit Instagram' : 'Visit the venue');
+          link.append(node('span','sj-sr',`for ${row.venue} (opens in a new tab)`));
+          const arrow = node('span','',' ↗'); arrow.setAttribute('aria-hidden','true'); link.append(arrow);
+          link.href=row.url; link.target='_blank'; link.rel='noopener noreferrer';
+          item.append(link); list.append(item);
+        });
+        card.append(list);
+      }
+      group.card = card; group.button = button;
+      card.addEventListener('pointerenter', () => { if (hover.matches) select(group,true); });
+      card.addEventListener('click', e => { if (!e.target.closest('a')) select(group,true,true); });
+      $('.sj-cards').append(card);
+    });
+    // Regenerate fallback navigation from the same data, so additions appear here too.
+    $('.sj-fallback nav').replaceChildren(...groups.map(group => {
+      const link = node('a','',group.name); link.href='#sj-stop-'+group.id;
+      link.addEventListener('click', () => { select(group,false,true); group.button.focus({preventScroll:true}); });
+      return link;
+    }));
+    function fallback(reason) {
+      if (failed) return;
+      failed = true; clearTimeout(timer); window.__sjFallback = String(reason && reason.message || reason || 'called');
+      $('.sj-fallback').hidden = false; $('.sj-stage').classList.add('is-failed');
+      $('.sj-fallback-message').textContent = 'The map is taking a break. The full bill is below.';
+      $('.sj-reset').hidden = true;
+      if (map) { map.remove(); map = null; }
+    }
+    // Load pinned, matching JS/CSS from cdnjs. A timeout also covers blocked or stalled CDNs.
+    function resource(tag, url) {
+      return new Promise((resolve,reject) => {
+        const el = document.createElement(tag);
+        el.onload = resolve; el.onerror = reject;
+        if (tag === 'link') { el.rel='stylesheet'; el.href=url; }
+        else { el.src=url; el.async=true; }
+        document.head.append(el);
+      });
+    }
+    function overview(duration = 0) {
+      // Fit every supplied coordinate within the US; leave room for pin labels.
+      map.setPadding({top:0,bottom:0,left:0,right:0});
+      const bounds = new maplibregl.LngLatBounds();
+      stops.forEach(s => bounds.extend(s.at));
+      const small = window.matchMedia('(max-width:600px)').matches;
+      const side = small ? 48 : 100;
+      map.fitBounds(bounds,{retainPadding:false,padding:{top:small?40:65,bottom:small?56:105,left:side,right:side},duration,maxZoom:4.2});
+    }
+    function updatePins() {
+      const nextSplit = map.getZoom() > 7;
+      if (split === nextSplit) return;
+      split = nextSplit;
+      const focused = pins.find(p => p.el === document.activeElement);
+      pins.forEach(p => p.marker.remove()); pins = [];
+      groups.forEach(group => {
+        const locations = split && group.towns.length > 1 ? group.towns : [{name:group.name,at:group.at,count:group.count}];
+        locations.forEach(place => {
+          const el = node('button','sj-pin' + (group.home ? ' sj-pin-home' : ''));
+          el.type='button'; el.tabIndex=0;
+          if (group.id === 'fayetteville') el.classList.add('sj-pin-label-above');
+          if (group.towns.length > 1 && !split) el.classList.add('sj-pin-region');
+          el.setAttribute('aria-controls',group.card.id);
+          el.setAttribute('aria-pressed',String(active === group.id));
+          const star = node('img'); star.src='/assets/img/star-teal.png'; star.alt=''; star.width=602; star.height=667;
+          el.append(star);
+          if (!group.home) { const badge=node('span','sj-count',String(place.count)); badge.setAttribute('aria-hidden','true'); el.append(badge); }
+          // The visible label hides on phones, so the spoken name lives in a hidden span that always stays.
+          const label = node('span','sj-pin-label',place.name); label.setAttribute('aria-hidden','true'); el.append(label);
+          el.append(node('span','sj-sr',`${place.name}${group.home ? '' : `, ${place.count} venue${place.count === 1 ? '' : 's'}`}. Show the bill.`));
+          // Native buttons provide Enter and Space activation without duplicate key handlers.
+          el.addEventListener('click', e => { e.stopPropagation(); select(group,false,true); });
+          const marker = new maplibregl.Marker({element:el,anchor:'center'}).setLngLat(place.at).addTo(map);
+          el.removeAttribute('aria-label'); // MapLibre adds a generic "Map marker" label; the button text names it.
+          pins.push({id:group.id,el,marker});
+        });
+      });
+      // Preserve keyboard focus when the regional marker splits or merges.
+      if (focused) pins.find(p => p.id === focused.id)?.el.focus({preventScroll:true});
+    }
+    // OpenFreeMap uses the OpenMapTiles schema. No default style or colorful layers.
+    const stateCodes = {Alabama:'AL',Alaska:'AK',Arizona:'AZ',Arkansas:'AR',California:'CA',Colorado:'CO',Connecticut:'CT',Delaware:'DE',Florida:'FL',Georgia:'GA',Hawaii:'HI',Idaho:'ID',Illinois:'IL',Indiana:'IN',Iowa:'IA',Kansas:'KS',Kentucky:'KY',Louisiana:'LA',Maine:'ME',Maryland:'MD',Massachusetts:'MA',Michigan:'MI',Minnesota:'MN',Mississippi:'MS',Missouri:'MO',Montana:'MT',Nebraska:'NE',Nevada:'NV','New Hampshire':'NH','New Jersey':'NJ','New Mexico':'NM','New York':'NY','North Carolina':'NC','North Dakota':'ND',Ohio:'OH',Oklahoma:'OK',Oregon:'OR',Pennsylvania:'PA','Rhode Island':'RI','South Carolina':'SC','South Dakota':'SD',Tennessee:'TN',Texas:'TX',Utah:'UT',Vermont:'VT',Virginia:'VA',Washington:'WA','West Virginia':'WV',Wisconsin:'WI',Wyoming:'WY'};
+    const english = ['coalesce',['get','name:en'],['get','name']];
+    const style = {
+      version:8, glyphs:'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf',
+      sources:{ tour:{type:'vector',url:'https://tiles.openfreemap.org/planet'} },
+      layers:[
+        {id:'ground',type:'background',paint:{'background-color':'#ECEEEF'}},
+        {id:'water',type:'fill',source:'tour','source-layer':'water',paint:{'fill-color':'#0B4F61','fill-opacity':0.16}},
+        {id:'roads',type:'line',source:'tour','source-layer':'transportation',minzoom:8,filter:['in',['get','class'],['literal',['motorway','trunk','primary','secondary','tertiary','minor','service']]],paint:{'line-color':'#0B4F61','line-opacity':0.2,'line-width':0.8}},
+        {id:'borders',type:'line',source:'tour','source-layer':'boundary',filter:['all',['in',['get','admin_level'],['literal',[2,4]]],['!=',['get','maritime'],1]],paint:{'line-color':'#0B4F61','line-width':['match',['get','admin_level'],2,1.5,0.8]}},
+        {id:'states',type:'symbol',source:'tour','source-layer':'place',minzoom:2,maxzoom:8,filter:['==',['get','class'],'state'],layout:{'text-field':['match',english,...Object.entries(stateCodes).flat(),''],'text-font':['Noto Sans Regular'],'text-size':12,'text-letter-spacing':0.12},paint:{'text-color':'#3E6C7A','text-halo-color':'#ECEEEF','text-halo-width':1}},
+        {id:'cities',type:'symbol',source:'tour','source-layer':'place',minzoom:6,filter:['in',['get','class'],['literal',['city','town']]],layout:{'text-field':english,'text-font':['Noto Sans Regular'],'text-size':12},paint:{'text-color':'#0B4F61','text-halo-color':'#ECEEEF','text-halo-width':2}}
+      ]
+    };
+    timer = setTimeout(() => { if (!loaded) fallback(); }, 25000);
+    Promise.all([
+      resource('link','https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/5.6.1/maplibre-gl.min.css'),
+      window.maplibregl ? Promise.resolve() : resource('script','https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/5.6.1/maplibre-gl.min.js')
+    ]).then(() => {
+      if (failed) return;
+      map = new maplibregl.Map({container:$('.sj-map'),style,center:[-98,38],zoom:3,
+        cooperativeGestures:true,dragRotate:false,touchZoomRotate:true,touchPitch:false,
+        pitchWithRotate:false,maxPitch:0,renderWorldCopies:false,attributionControl:false});
+      window.__sjMap = map; window.__sjEvents = [];
+      ['error','load','styledata','idle','webglcontextlost'].forEach(n => map.on(n, e => window.__sjEvents.push(n + (e && e.error ? ':' + e.error.message : ''))));
+      map.touchZoomRotate.disableRotation();
+      map.keyboard.disableRotation();
+      map.addControl(new maplibregl.NavigationControl({showCompass:false}),'top-right');
+      // Style or source failures before the first render are fatal; a missing tile or glyph is not.
+      map.on('error', e => {
+        if (loaded) return;
+        const tileish = !!(e && (e.tile || e.sourceId)) || /tile|glyph|font|pbf/i.test((e && e.error && e.error.message) || '');
+        if (!tileish) fallback();
+      });
+      map.once('load', () => {
+        if (failed) return;
+        loaded = true; clearTimeout(timer);
+        $('.sj-fallback').hidden = true; $('.sj-reset').hidden = false;
+        overview(0);
+        updatePins();
+      });
+      map.on('zoom', updatePins);
+      map.getCanvas().addEventListener('webglcontextlost', fallback);
+      $('.sj-reset').addEventListener('click', () => overview(reduced.matches ? 0 : 1100));
+      if ('ResizeObserver' in window) {
+        let last = 0;
+        const observer = new ResizeObserver(() => { const w = $('.sj-map').clientWidth; if (map && loaded && !failed && w !== last) { last = w; map.resize(); } });
+        observer.observe($('.sj-map'));
+      }
+    }).catch(fallback);
+  })();
+  </script>
+</section>
+
+<!-- SERVICES TEASER -->
+<section class="hf-services" id="services">
+  <div class="hf-services-copy">
+    <h2>What we do</h2>
+    <p class="hf-lede">Four instruments, one band. Pick one or play them together.</p>
+    <ol>
+      <li><span class="num">01</span><div><h3>Brand Identity</h3><p>Your look and your voice, working together. Logo suites, color, type, and the full visual songbook.</p></div></li>
+      <li><span class="num">02</span><div><h3>Web &amp; Shopify</h3><p>A home venue for your brand. Sites and storefronts built to launch, and to keep selling after launch day.</p></div></li>
+      <li><span class="num">03</span><div><h3>Social Media</h3><p>Your feed, on beat. Content that sounds like you and shows up consistently: planned, produced, posted.</p></div></li>
+      <li><span class="num">04</span><div><h3>Marketing &amp; Ads</h3><p>Get seen. Get customers. Get repeat buyers. Paid ads, email, and partnerships played together.</p></div></li>
+    </ol>
+    <a class="hf-pill teal" href="/services">All services, in detail</a>
+  </div>
+  <figure class="hf-services-photo"><img loading="lazy" decoding="async" src="/assets/img/alise-think.jpg" srcset="/assets/img/alise-think-600.jpg 600w, /assets/img/alise-think.jpg 1100w" sizes="(max-width: 760px) 100vw, 50vw" alt="Alise leaning on a stool, thinking" width="1100" height="1375"><img class="jam" loading="lazy" decoding="async" src="/assets/img/jam-script-pink.png" alt="" width="600" height="258"></figure>
+</section>
+
+<!-- PACKAGES TEASER -->
+<section class="hf-sets" id="packages" aria-labelledby="sets-h">
+  <div class="hf-sets-head">
+    <h2 id="sets-h">Pick your set</h2>
+    <p>Three tiers of monthly marketing management. No rate cards, no one-size-fits-all. Each one is scoped to your business and your goals.</p>
+  </div>
+  <div class="hf-acc">
+    <div class="hf-panel open">
+      <button class="hf-spine" type="button" aria-expanded="true" aria-controls="set-0"><span class="plus" aria-hidden="true">&minus;</span><span class="hf-spine-t">The Opener / Where the show starts</span></button>
+      <div class="hf-body" id="set-0">
+        <div>
+          <h3>The Opener</h3>
+          <p class="sub">01 &middot; Where the show starts</p>
+          <ul>
+          <li>Your main channel managed start to finish: planned, produced, posted</li>
+          <li>A brand that shows up consistently where it matters most</li>
+          <li>A monthly check-in and a plain-language recap of what worked</li>
+          </ul>
+          <a class="hf-pill" href="/packages">Compare the sets</a>
+        </div>
+        <figure class="hf-body-photo"><img loading="lazy" decoding="async" src="/assets/img/alise-stand-600.jpg" alt="" width="600" height="750"></figure>
+      </div>
+    </div>
+    <div class="hf-panel">
+      <button class="hf-spine" type="button" aria-expanded="false" aria-controls="set-1"><span class="plus" aria-hidden="true">+</span><span class="hf-spine-t">The Main Event / The headline set</span></button>
+      <div class="hf-body" id="set-1">
+        <div>
+          <h3>The Main Event</h3>
+          <p class="sub">02 &middot; The headline set &middot; crowd favorite</p>
+          <ul>
+          <li>More channels in rotation, including email</li>
+          <li>Campaigns, launches, and promotions join the mix</li>
+          <li>Strategy calls and reporting, so every move has a reason</li>
+          </ul>
+          <a class="hf-pill" href="/packages">Compare the sets</a>
+        </div>
+        <figure class="hf-body-photo"><img loading="lazy" decoding="async" src="/assets/img/alise-glasses-600.jpg" alt="" width="600" height="750"></figure>
+      </div>
+    </div>
+    <div class="hf-panel">
+      <button class="hf-spine" type="button" aria-expanded="false" aria-controls="set-2"><span class="plus" aria-hidden="true">+</span><span class="hf-spine-t">The Encore / Full production</span></button>
+      <div class="hf-body" id="set-2">
+        <div>
+          <h3>The Encore</h3>
+          <p class="sub">03 &middot; Full production</p>
+          <ul>
+          <li>Everything in The Main Event, plus paid ads</li>
+          <li>A dedicated team assembled around your account</li>
+          <li>Alise stays your single point of contact, always</li>
+          </ul>
+          <a class="hf-pill" href="/packages">Compare the sets</a>
+        </div>
+        <figure class="hf-body-photo"><img loading="lazy" decoding="async" src="/assets/img/alise-think-600.jpg" alt="" width="600" height="750"></figure>
+      </div>
+    </div>
+  </div>
+  <p class="hf-sets-note">Not sure which set? <a href="/contact">Tell me about your business</a> and we&rsquo;ll scope it together. You can change tiers anytime.</p>
+</section>
+
+<!-- STATEMENT -->
+<section class="hf-statement hf-duo" aria-label="Let&rsquo;s go dancing">
+  <img loading="lazy" decoding="async" src="/assets/img/alise-kick.jpg" srcset="/assets/img/alise-kick-600.jpg 600w, /assets/img/alise-kick.jpg 1200w" sizes="100vw" alt="" width="1200" height="800">
+  <p class="hf-statement-text" aria-hidden="true">Let&rsquo;s<br>go<br>dancing</p>
+  <svg class="hf-stamp" viewBox="0 0 200 200" role="img" aria-label="Studio Jam, Creative Marketing, Brand, Web, Social, "><defs><path id="ring-a" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0"/></defs><circle cx="100" cy="100" r="96" class="ring"/><circle cx="100" cy="100" r="54" class="ring"/><text><textPath href="#ring-a">Studio Jam &#10039; Creative Marketing &#10039; Brand &#10039; Web &#10039; Social &#10039; </textPath></text><image href="/assets/img/record-smile.png" x="62" y="60" width="76" height="80"/></svg>
+</section>
 <!-- TICKER -->
-<div class="ticker">
+<div class="ticker hf-marq">
   <div class="ticker-track" aria-hidden="true">
     <span>Creative Marketing Studio &#10039; Brand &#10039; Web &#10039; Social &#10039; Ads &#10039; Let&rsquo;s Go Dancing! &#10039; Creative Marketing Studio &#10039; Brand &#10039; Web &#10039; Social &#10039; Ads &#10039; Let&rsquo;s Go Dancing! &#10039;&nbsp;</span>
     <span>Creative Marketing Studio &#10039; Brand &#10039; Web &#10039; Social &#10039; Ads &#10039; Let&rsquo;s Go Dancing! &#10039; Creative Marketing Studio &#10039; Brand &#10039; Web &#10039; Social &#10039; Ads &#10039; Let&rsquo;s Go Dancing! &#10039;&nbsp;</span>
@@ -49,187 +524,45 @@
   <button class="ticker-toggle" type="button" aria-pressed="false" aria-label="Pause animation"><span aria-hidden="true">&#10074;&#10074;</span></button>
 </div>
 
-<!-- HERO -->
-<main id="main">
-<section class="hero" id="top">
-  <img class="hero-star star-a" src="/assets/img/star-pink.png" alt="" width="602" height="667">
-  <h1 class="sr-only">Studio Jam, a creative marketing studio</h1>
-  <img class="hero-logo" src="/assets/img/logo.png" alt="Studio Jam" width="1400" height="641">
-  <img class="hero-mascot" src="/assets/img/mascot-walk-pink.png" alt="" width="520" height="562">
-  <p class="hero-tag">A creative marketing studio with the full range of an in-house team, and the warmth of one person who actually picks up.</p>
-  <div class="hero-ctas">
-    <a class="btn btn-blush btn-solid" href="/contact">Start a project</a>
-    <a class="btn btn-blush" href="/services">See what we do</a>
-  </div>
-</section>
-
-<!-- ABOUT TEASER -->
-<section class="about split" id="about">
-  <div class="split-grid">
-    <div class="photo-frame tilt-l">
-      <img loading="lazy" decoding="async" src="/assets/img/alise-kick.jpg" srcset="/assets/img/alise-kick-600.jpg 600w, /assets/img/alise-kick.jpg 1200w" sizes="(max-width: 900px) 92vw, 440px" alt="Alise McCreary, founder of Studio Jam, kicking back on a stool" width="1200" height="800">
-    </div>
-    <div class="split-copy">
-      <p class="kicker">The Studio</p>
-      <h2>One studio. One point of contact. Full creative range.</h2>
-      <p class="about-copy">Hi, I&rsquo;m Alise. Studio Jam exists for the business that needs an entire marketing department and can realistically afford one person. Brand, web, social, and ads, run by a founder who is actually in the room rather than a name on a proposal.</p>
-      <ul class="pillars">
-        <li>Hospitality first</li>
-        <li>Sound books</li>
-        <li>Honest business</li>
-        <li>Strategic design</li>
-      </ul>
-      <a class="teaser-link" href="/about">Meet the studio &#8594;</a>
-    </div>
-  </div>
-</section>
-
-<!-- SERVICES TEASER -->
-<section class="services" id="services">
-  <p class="kicker">The Work</p>
-  <h2>What we do</h2>
-  <div class="service-grid">
-    <div class="service">
-      <span>01</span>Brand Identity
-      <p>Your look and your voice, working together. Logo suites, color, type, and the full visual songbook, built to flex from Instagram to storefront.</p>
-      <ul>
-        <li>Logo suite &amp; submarks</li>
-        <li>Color &amp; type systems</li>
-        <li>Brand guides &amp; templates</li>
-      </ul>
-    </div>
-    <div class="service">
-      <span>02</span>Web &amp; Shopify
-      <p>A home venue for your brand. Sites and Shopify storefronts designed, written, and built to launch, and to keep selling after launch day.</p>
-      <ul>
-        <li>Custom website design</li>
-        <li>Shopify setup &amp; launch</li>
-        <li>Copy written, not just placed</li>
-      </ul>
-    </div>
-    <div class="service">
-      <span>03</span>Social Media Management
-      <p>Your feed, on beat. Content that sounds like you and shows up consistently: planned, produced, and posted.</p>
-      <ul>
-        <li>Content, captions &amp; creative</li>
-        <li>On-site content days &amp; filming</li>
-        <li>Scheduling &amp; posting</li>
-      </ul>
-    </div>
-    <div class="service">
-      <span>04</span>Marketing &amp; Ads
-      <p>Get seen. Get customers. Get repeat buyers. Paid ads, email, and partnerships played together, so every dollar has a job.</p>
-      <ul>
-        <li>Paid ads on Meta &amp; Google</li>
-        <li>Email marketing</li>
-        <li>Brand &amp; partnership outreach</li>
-      </ul>
-    </div>
-  </div>
-  <a class="btn btn-blush teaser-btn" href="/services">All services, in detail</a>
-</section>
-
-
-
-<!-- SETLIST -->
-<section class="setlist">
-  <p class="kicker">On tour</p>
-  <p class="setlist-line">Three stops so far, six venues on the bill, and a home base in Colorado.</p>
-  <ul class="setlist-names">
-    <li>Fayetteville, AR</li>
-    <li>North Mississippi</li>
-    <li>Charlotte, NC</li>
-  </ul>
-  <a class="teaser-link" href="/clients">Follow the tour &#8594;</a>
+<!-- PROCESS TEASER -->
+<section class="hf-process" id="process">
+  <h2>How a jam session goes</h2>
+  <p class="hf-label">From hello to launch</p>
+  <ol class="hf-steps">
+    <li><h3>01 / Discovery</h3><p>We get to know your business, your audience, and what you actually need. No upselling, no pressure.</p></li>
+    <li><h3>02 / Strategy</h3><p>A clear plan with priorities in order: what to fix first, what to build next, and what to leave alone.</p></li>
+    <li><h3>03 / Build</h3><p>Brand, website, content: designed, written, and set up properly, with you approving every piece before it goes out.</p></li>
+    <li><h3>04 / Launch + beyond</h3><p>Everything goes live, and month by month we double down on what&rsquo;s working and trim what isn&rsquo;t.</p></li>
+  </ol>
+  <a class="hf-pill" href="/process">See the whole process</a>
+  <img class="hf-process-mascot" loading="lazy" decoding="async" src="/assets/img/mascot-walk-pink.png" alt="" width="520" height="562">
 </section>
 
 <!-- TESTIMONIAL -->
-<section class="testimonial textured">
-  <img loading="lazy" decoding="async" class="mono-mark" src="/assets/img/monogram-pink.png" alt="" width="300" height="129">
-  <p class="kicker">From a client</p>
-  <blockquote class="quote">&ldquo;It is so much more than &ldquo;social media.&rdquo; They take away the worry, the planning, and the <em>what do I post?</em> and help me focus on what matters most to me. They understand my voice, my passions, my community. They don&rsquo;t just create for me, they create with me.&rdquo;</blockquote>
-  <p class="quote-by"><strong>Kristy Bridgers</strong> &middot; Sober and Social, Oxford, MS<br><span>Social media management, on-site shooting, paid advertisements, and brand partnerships</span></p>
-</section>
-
-<!-- PACKAGES TEASER -->
-<section class="packages" id="packages">
-  <p class="kicker">Marketing Management</p>
-  <h2>Pick your set</h2>
-  <p class="packages-intro">Three tiers of monthly marketing management. No rate cards, no one-size-fits-all. Each one is scoped to your business and your goals, and the show builds from there.</p>
-  <div class="tier-grid">
-    <div class="tier">
-      <h3>The Opener</h3>
-      <p class="tier-tag">Where the show starts</p>
-      <ul>
-        <li>Your main channel managed start to finish: planned, produced, posted</li>
-        <li>A brand that shows up consistently where it matters most</li>
-        <li>A monthly check-in and a plain-language recap of what worked</li>
-      </ul>
-    </div>
-    <div class="tier tier-popular">
-      <p class="badge">Crowd favorite</p>
-      <h3>The Main Event</h3>
-      <p class="tier-tag">The headline set</p>
-      <ul>
-        <li>More channels in rotation, including email</li>
-        <li>Campaigns, launches, and promotions join the mix</li>
-        <li>Strategy calls and reporting, so every move has a reason</li>
-      </ul>
-    </div>
-    <div class="tier">
-      <h3>The Encore</h3>
-      <p class="tier-tag">Full production</p>
-      <ul>
-        <li>Everything in The Main Event, plus paid ads</li>
-        <li>A dedicated team assembled around your account</li>
-        <li>Alise stays your single point of contact, always</li>
-      </ul>
-    </div>
-  </div>
-  <p class="fine-print">Not sure which set? Tell me about your business and we&rsquo;ll scope it together. Packages flex to fit, and you can change tiers anytime.</p>
-  <a class="teaser-link" href="/packages">Compare the sets &#8594;</a>
-</section>
-
-<!-- PROCESS TEASER -->
-<section class="process" id="process">
-  <p class="kicker">From hello to launch</p>
-  <h2>How a jam session goes</h2>
-  <div class="steps">
-    <div class="step">
-      <p class="step-num">01 / Discovery</p>
-      <p>We get to know your business, your audience, and what you actually need. No upselling, no pressure.</p>
-    </div>
-    <div class="step">
-      <p class="step-num">02 / Strategy</p>
-      <p>A clear plan with priorities in order: what to fix first, what to build next, and what to leave alone.</p>
-    </div>
-    <div class="step">
-      <p class="step-num">03 / Build</p>
-      <p>Brand, website, content: designed, written, and set up properly, with you approving every piece before it goes out.</p>
-    </div>
-    <div class="step">
-      <p class="step-num">04 / Launch + beyond</p>
-      <p>Everything goes live, and month by month we double down on what&rsquo;s working and trim what isn&rsquo;t.</p>
-    </div>
-  </div>
-  <a class="teaser-link light" href="/process">See the whole process &#8594;</a>
+<section class="hf-quote" aria-label="From a client">
+  <blockquote class="hf-blob"><p>&ldquo;It is so much more than &ldquo;social media.&rdquo; They take away the worry, the planning, and the <em>what do I post?</em> and help me focus on what matters most to me. They understand my voice, my passions, my community. They don&rsquo;t just create for me, they create with me.&rdquo;</p><footer>Kristy Bridgers &middot; Sober and Social, Oxford, MS</footer></blockquote>
+  <svg class="hf-stamp" viewBox="0 0 200 200" role="img" aria-label="Stay Jammin', Folks, Stay Jammin', Folks, "><defs><path id="ring-b" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0"/></defs><circle cx="100" cy="100" r="96" class="ring"/><circle cx="100" cy="100" r="54" class="ring"/><text><textPath href="#ring-b">Stay Jammin&rsquo; &#10039; Folks &#10039; Stay Jammin&rsquo; &#10039; Folks &#10039; </textPath></text><image href="/assets/img/monogram-pink.png" x="58" y="82" width="84" height="36"/></svg>
 </section>
 
 <!-- CONTACT -->
-<section class="contact has-chat" id="contact">
-  <img class="contact-star" src="/assets/img/star-teal.png" alt="" width="602" height="667">
-  <img loading="lazy" decoding="async" class="deco chat" src="/assets/img/mascot-chat.png" alt="" width="466" height="891">
-  <h2>Let&rsquo;s jam</h2>
-  <p>Tell me about your business, what&rsquo;s working, and what&rsquo;s not. The first conversation is on the house, and there&rsquo;s no pitch at the end of it.</p>
-  <a class="btn btn-teal" href="mailto:alise@studiojamcreatives.com">alise@studiojamcreatives.com</a>
-  <p class="ig"><a href="https://instagram.com/studiojamcreatives" target="_blank" rel="noopener">@studiojamcreatives<span class="sr-only"> (opens in a new tab)</span></a> on Instagram</p>
+<section class="hf-ask" id="contact">
+  <h2>Got a business that needs a band?</h2>
+  <div class="hf-answers"><a class="hf-pill teal" href="mailto:alise@studiojamcreatives.com">Yes</a><a class="hf-pill teal" href="/contact">Let&rsquo;s jam</a></div>
+  <p class="hf-ask-note">The first conversation is on the house, and there&rsquo;s no pitch at the end of it. Email <a href="mailto:alise@studiojamcreatives.com">alise@studiojamcreatives.com</a> or find me <a href="https://instagram.com/studiojamcreatives" target="_blank" rel="noopener">@studiojamcreatives<span class="sr-only"> (opens in a new tab)</span></a> on Instagram.</p>
 </section>
-
+<!-- TICKER -->
+<div class="ticker hf-marq">
+  <div class="ticker-track" aria-hidden="true">
+    <span>Creative Marketing Studio &#10039; Brand &#10039; Web &#10039; Social &#10039; Ads &#10039; Let&rsquo;s Go Dancing! &#10039; Creative Marketing Studio &#10039; Brand &#10039; Web &#10039; Social &#10039; Ads &#10039; Let&rsquo;s Go Dancing! &#10039;&nbsp;</span>
+    <span>Creative Marketing Studio &#10039; Brand &#10039; Web &#10039; Social &#10039; Ads &#10039; Let&rsquo;s Go Dancing! &#10039; Creative Marketing Studio &#10039; Brand &#10039; Web &#10039; Social &#10039; Ads &#10039; Let&rsquo;s Go Dancing! &#10039;&nbsp;</span>
+  </div>
+  <button class="ticker-toggle" type="button" aria-pressed="false" aria-label="Pause animation"><span aria-hidden="true">&#10074;&#10074;</span></button>
+</div>
 </main>
 <!-- FOOTER -->
-<footer class="footer textured">
-  <p class="footer-big">Stay jammin&rsquo;, folks</p>
-  <nav class="footer-links" aria-label="Footer">
+<footer class="sj-foot-wrap">
+ <div class="sj-foot">
+  <nav class="f-nav" aria-label="Footer">
     <a href="/about">About</a>
     <a href="/services">Services</a>
     <a href="/packages">Packages</a>
@@ -237,33 +570,60 @@
     <a href="/clients">Clients</a>
     <a href="/work-with-us">Work with us</a>
     <a href="/contact">Contact</a>
-    <a href="https://instagram.com/studiojamcreatives" target="_blank" rel="noopener">Instagram<span class="sr-only"> (opens in a new tab)</span></a>
   </nav>
-  <div class="footer-row">
-    <p>&copy; 2026 Studio Jam</p>
-    <a href="#top">Back to top &#8593;</a>
+  <p class="f-side">Stay jammin&rsquo;, folks</p>
+  <div class="f-logo"><img loading="lazy" decoding="async" src="/assets/img/wordmark-stack.png" alt="Studio Jam" width="900" height="638"></div>
+  <div class="f-photos">
+    <img loading="lazy" decoding="async" src="/assets/img/alise-cream-600.jpg" alt="" width="600" height="750">
+    <img loading="lazy" decoding="async" src="/assets/img/alise-seated-600.jpg" alt="" width="600" height="750">
+    <img loading="lazy" decoding="async" src="/assets/img/alise-stool-600.jpg" alt="" width="600" height="750">
   </div>
+  <a class="f-top" href="#top">Back to top &#8593;</a>
+  <div class="f-email"><p class="f-small">Email</p><a href="mailto:alise@studiojamcreatives.com">alise@studiojamcreatives.com</a></div>
+  <div class="f-ig"><p class="f-small">Connect</p><a href="https://instagram.com/studiojamcreatives" target="_blank" rel="noopener">@studiojamcreatives<span class="sr-only"> (opens in a new tab)</span></a></div>
+  <p class="f-copy">&copy; 2026 Studio Jam</p>
+ </div>
 </footer>
 
 </div>
 <script>
 (function () {
   // One button pauses all page motion (ticker + spinning stars), and the choice is remembered (WCAG 2.2.2).
-  var root = document.documentElement, tb = document.querySelector('.ticker-toggle'), KEY = 'sj-motion-paused';
+  var root = document.documentElement, tbs = document.querySelectorAll('.ticker-toggle'), KEY = 'sj-motion-paused';
   function set(paused) {
     root.classList.toggle('motion-paused', paused);
-    if (!tb) return;
-    tb.setAttribute('aria-pressed', String(paused));
-    tb.setAttribute('aria-label', paused ? 'Play animation' : 'Pause animation');
-    tb.firstElementChild.innerHTML = paused ? '&#9654;' : '&#10074;&#10074;';
+    tbs.forEach(function (tb) {
+      tb.setAttribute('aria-pressed', String(paused));
+      tb.setAttribute('aria-label', paused ? 'Play animation' : 'Pause animation');
+      tb.firstElementChild.innerHTML = paused ? '&#9654;' : '&#10074;&#10074;';
+    });
   }
   try { set(localStorage.getItem(KEY) === '1'); } catch (e) {}
-  if (tb) tb.addEventListener('click', function () {
+  tbs.forEach(function (tb) { tb.addEventListener('click', function () {
     var paused = !root.classList.contains('motion-paused'); set(paused);
     try { localStorage.setItem(KEY, paused ? '1' : '0'); } catch (e) {}
-  });
+  }); });
 })();
 /* scroll-reveal removed: content is visible at rest, no motion on scroll */
+</script>
+<script>
+(function () {
+  // Sets open sideways, one at a time. Without this script every set stays open.
+  var acc = document.querySelector('.hf-acc'); if (!acc) return;
+  var panels = acc.querySelectorAll('.hf-panel');
+  function open(target) {
+    panels.forEach(function (p) {
+      var on = p === target, b = p.querySelector('.hf-spine');
+      p.classList.toggle('open', on);
+      b.setAttribute('aria-expanded', String(on));
+      b.querySelector('.plus').innerHTML = on ? '&minus;' : '+';
+      p.querySelector('.hf-body').hidden = !on;
+    });
+  }
+  acc.classList.add('js');
+  open(panels[0]);
+  panels.forEach(function (p) { p.querySelector('.hf-spine').addEventListener('click', function () { open(p); }); });
+})();
 </script>
 </body>
 </html>
