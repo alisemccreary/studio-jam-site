@@ -118,7 +118,7 @@ def finalize(html):
     """Post-process a built page: <main> landmark, external-link hints."""
     html = html.replace('<span id="main"></span>', '')
     if '<main id="main">' not in html:
-        i = html.find('<!-- TICKER -->'); j = html.find('<section', i)
+        i = html.find('<!-- TICKER -->'); j = html.find('<section', max(i, 0))  # 404 has no ticker
         html = html[:j] + '<main id="main">\n' + html[j:]
         html = html.replace('<!-- FOOTER -->', '</main>\n<!-- FOOTER -->', 1)
     def hint(m):

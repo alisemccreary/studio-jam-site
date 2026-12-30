@@ -200,7 +200,7 @@
       title.append(button); top.append(title);
       if (!group.home) {
         const count = node('span','sj-count',String(group.count));
-        count.append(node('span','sj-sr',' venues')); top.append(count);
+        count.append(node('span','sj-sr',group.count === 1 ? ' venue' : ' venues')); top.append(count);
       }
       card.append(top);
       if (group.home) card.append(node('p','','Where the tour begins.'));
@@ -210,9 +210,11 @@
           const item = node('li');
           if (row.town) item.append(node('div','sj-label sj-town',row.town));
           item.append(node('span','sj-venue',row.venue), node('p','sj-service',row.service));
-          const link = node('a','sj-visit',row.url.includes('instagram.com') ? 'Visit Instagram ↗' : 'Visit the venue ↗');
+          // Name comes from the visible words plus hidden context (WCAG 2.5.3: visible label stays in the name).
+          const link = node('a','sj-visit',row.url.includes('instagram.com') ? 'Visit Instagram' : 'Visit the venue');
+          link.append(node('span','sj-sr',`for ${row.venue} (opens in a new tab)`));
+          const arrow = node('span','',' ↗'); arrow.setAttribute('aria-hidden','true'); link.append(arrow);
           link.href=row.url; link.target='_blank'; link.rel='noopener noreferrer';
-          link.setAttribute('aria-label',`Visit ${row.venue} (opens in a new tab)`);
           item.append(link); list.append(item);
         });
         card.append(list);
@@ -268,16 +270,17 @@
           el.type='button'; el.tabIndex=0;
           if (group.id === 'fayetteville') el.classList.add('sj-pin-label-above');
           if (group.towns.length > 1 && !split) el.classList.add('sj-pin-region');
-          el.setAttribute('aria-label',`${place.name}${group.home ? '' : ', '+place.count+' venues'}. Show the bill.`);
           el.setAttribute('aria-controls',group.card.id);
           el.setAttribute('aria-pressed',String(active === group.id));
           const star = node('img'); star.src='/assets/img/star-teal.png'; star.alt=''; star.width=602; star.height=667;
           el.append(star);
           if (!group.home) { const badge=node('span','sj-count',String(place.count)); badge.setAttribute('aria-hidden','true'); el.append(badge); }
           el.append(node('span','sj-pin-label',place.name));
+          el.append(node('span','sj-sr',`${group.home ? '' : `, ${place.count} venue${place.count === 1 ? '' : 's'}`}. Show the bill.`));
           // Native buttons provide Enter and Space activation without duplicate key handlers.
           el.addEventListener('click', e => { e.stopPropagation(); select(group,false,true); });
           const marker = new maplibregl.Marker({element:el,anchor:'center'}).setLngLat(place.at).addTo(map);
+          el.removeAttribute('aria-label'); // MapLibre adds a generic "Map marker" label; the button text names it.
           pins.push({id:group.id,el,marker});
         });
       });
