@@ -21,7 +21,7 @@
 <link rel="apple-touch-icon" href="/assets/img/icon-180.png">
 <link rel="preload" href="/assets/fonts/closeout.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/inclusive-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/style.css?v=63">
+<link rel="stylesheet" href="/assets/style.css?v=64">
 
 
 </head>
@@ -123,6 +123,20 @@
 </main>
 <!-- FOOTER -->
 <footer class="sj-foot-wrap">
+ <section class="sj-news" id="sunday" aria-labelledby="news-h">
+  <img loading="lazy" decoding="async" src="/assets/img/mascot-kick.png" alt="" width="520" height="362">
+  <div>
+   <h2 id="news-h">The Sunday Jam Sesh</h2>
+   <p>Every Sunday I&rsquo;ll send you what I&rsquo;ve been loving, something I wrote, and whatever the apps changed while we were all trying to have a weekend. It&rsquo;s for people who make things, whether or not it&rsquo;s your job yet.</p>
+  </div>
+  <form action="/api/subscribe" method="post">
+   <label for="news-email">Your email</label>
+   <div class="n-row"><input id="news-email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" placeholder="you@email.com" required aria-describedby="news-msg"><button type="submit">Sign me up</button></div>
+   <div class="n-trap" aria-hidden="true"><label for="news-website">Leave this empty</label><input id="news-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+   <p class="n-note">One email a week. Unsubscribe whenever you like.</p>
+   <p class="n-msg" id="news-msg" role="status"></p>
+  </form>
+ </section>
  <div class="sj-foot">
   <nav class="f-nav" aria-label="Footer">
     <a href="/about">About</a>
@@ -146,6 +160,7 @@
   <p class="f-copy">&copy; 2026 Studio Jam</p>
  </div>
 </footer>
+<script src="/assets/newsletter.js?v=1" defer></script>
 
 </div>
 <script>

@@ -1093,3 +1093,32 @@ h2 { max-width: 18em; margin-left: auto; margin-right: auto; }
 }
 /* every marquee follows the one pause choice */
 .motion-paused .ticker-track { animation-play-state: paused; }
+
+/* -- Sunday Jam Sesh signup (sits on top of the ruled footer, all pages) --- */
+.sj-news { display: grid; grid-template-columns: minmax(150px, 230px) 1fr 1fr; gap: clamp(20px, 3vw, 44px); align-items: center; padding: clamp(24px, 3vw, 44px); background: var(--blush); color: var(--teal); }
+.sj-news > img { display: block; width: 100%; height: auto; }
+.sj-news h2 { font-size: clamp(2rem, 1.2rem + 2.4vw, 3.3rem); line-height: 0.95; margin: 0 0 12px; color: var(--teal); }
+.sj-news p { margin: 0; line-height: 1.5; }
+.sj-news label { display: block; font-weight: 700; margin-bottom: 8px; }
+.sj-news .n-row { display: flex; }
+.sj-news input[type="email"] { flex: 1; min-width: 0; height: 54px; padding: 0 14px; font: inherit; font-size: 1rem; color: var(--teal); background: var(--white); border: 2px solid var(--teal); border-right: 0; border-radius: 0; -webkit-appearance: none; appearance: none; }
+.sj-news input::placeholder { color: var(--berry); opacity: 1; }
+.sj-news button { height: 54px; padding: 0 20px; font-family: "Studio Jam Display", var(--sans); font-size: 1.05rem; text-transform: uppercase; white-space: nowrap; color: var(--blush); background: var(--teal); border: 2px solid var(--teal); border-radius: 0; cursor: pointer; }
+.sj-news button:hover { background: var(--berry); border-color: var(--berry); }
+.sj-news button:disabled { opacity: 0.75; cursor: default; }
+.sj-news :focus-visible { outline: 3px solid var(--berry); outline-offset: 2px; }
+.sj-news .n-note { font-size: 0.92rem; margin-top: 10px; }
+.sj-news .n-msg { font-weight: 700; margin-top: 8px; min-height: 1.5em; }
+.sj-news .n-msg.bad { color: var(--berry); }
+.sj-news .n-msg a { color: inherit; overflow-wrap: anywhere; }
+.sj-news .n-trap { position: absolute; left: -9999px; }
+@media (max-width: 900px) {
+  .sj-news { grid-template-columns: minmax(110px, 190px) 1fr; }
+  .sj-news form { grid-column: 1 / -1; }
+}
+@media (max-width: 560px) {
+  .sj-news { grid-template-columns: 1fr; }
+  .sj-news > img { width: 190px; }
+  .sj-news .n-row { flex-direction: column; gap: 10px; }
+  .sj-news input[type="email"] { flex: none; width: 100%; border-right: 2px solid var(--teal); }
+}
