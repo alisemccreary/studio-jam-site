@@ -1057,3 +1057,5 @@ h2 { max-width: 18em; margin-left: auto; margin-right: auto; }
 .sj-noscript ul { padding-left: 1.2rem; }
 .sj-noscript li { margin: 0.3rem 0; line-height: 1.5; }
 .sj-noscript a { color: inherit; font-weight: 700; }
+/* Phone nav: drop the edge fade while a keyboard user is inside it, so a focused link is never faded */
+.nav-links:focus-within { -webkit-mask-image: none; mask-image: none; }
