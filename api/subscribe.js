@@ -1,4 +1,4 @@
-// Adds a Sunday Jam Sesh signup to Resend.
+// Adds a Sunday Jam Session signup to Resend.
 // Vercel settings needed: RESEND_API_KEY (Full access key). Optional: RESEND_SEGMENT_ID.
 const API = 'https://api.resend.com';
 const EMAIL_RE = /^[^\s@<>"',;:\\()[\]]+@[^\s@<>"',;:\\()[\]]+\.[^\s@<>"',;:\\()[\].]{2,}$/;
@@ -10,7 +10,7 @@ module.exports = async function handler(req, res) {
     if (wantsJson) return res.status(status).json({ ok: status === 200, code });
     // Only seen when the visitor's browser has scripts turned off.
     res.setHeader('Content-Type', 'text/html; charset=utf-8');
-    return res.status(status).send('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>The Sunday Jam Sesh</title><link rel="stylesheet" href="/assets/style.css"><main style="padding:12vh 24px;max-width:640px;margin:auto"><h1>The Sunday Jam Sesh</h1><p>' + text + '</p><p><a href="/">Back to Studio Jam</a></p></main></html>');
+    return res.status(status).send('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>The Sunday Jam Session</title><link rel="stylesheet" href="/assets/style.css"><main style="padding:12vh 24px;max-width:640px;margin:auto"><h1>The Sunday Jam Session</h1><p>' + text + '</p><p><a href="/">Back to Studio Jam</a></p></main></html>');
   }
 
   if (req.method !== 'POST') {

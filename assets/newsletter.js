@@ -1,4 +1,4 @@
-// Sunday Jam Sesh signup, bottom of every page.
+// Sunday Jam Session signup, bottom of every page.
 (function () {
   var form = document.querySelector('.sj-news form'); if (!form) return;
   var input = form.querySelector('#news-email'), btn = form.querySelector('button'), msg = form.querySelector('.n-msg');
